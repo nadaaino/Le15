@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lecture 15: Mutations Quiz</title>
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --container-bg: #ffffff;
+            --primary-color: #2c3e50;
+            --accent-color: #3498db;
+            --text-color: #333333;
+            --correct-color: #2ecc71;
+            --incorrect-color: #e74c3c;
+            --border-color: #e0e0e0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--container-bg);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 2.2rem;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .student-info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 30px;
+        }
+
+        .student-info label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--primary-color);
+        }
+
+        .student-info input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+
+        .section-divider {
+            border: 0;
+            height: 1px;
+            background: var(--border-color);
+            margin: 40px 0;
+        }
+
+        .section-title {
+            color: var(--primary-color);
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--accent-color);
+            padding-left: 10px;
+        }
+
+        .question-block {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #f1f1f1;
+        }
+
+        .question-text {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        .options-list {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .option-item {
+            margin-bottom: 10px;
+        }
+
+        .option-label {
+            display: block;
+            padding: 12px 15px;
+            background: #f9f9f9;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option-label:hover {
+            background: #f0f4f8;
+            border-color: var(--accent-color);
+        }
+
+        input[type="radio"] {
+            margin-right: 10px;
+            transform: scale(1.1);
+        }
+
+        .corrected-label {
+            pointer-events: none;
+        }
+
+        .corrected-label.correct-choice {
+            background-color: #d4edda !important;
+            border-color: var(--correct-color) !important;
+            color: #155724;
+            font-weight: bold;
+        }
+
+        .corrected-label.incorrect-choice {
+            background-color: #f8d7da !important;
+            border-color: var(--incorrect-color) !important;
+            color: #721c24;
+        }
+
+        .feedback-text {
+            margin-top: 8px;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        .feedback-text.correct { color: var(--correct-color); }
+        .feedback-text.incorrect { color: var(--incorrect-color); }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            margin-top: 30px;
+        }
+
+        .submit-btn:hover {
+            background: #1a252f;
+        }
+
+        #score-display {
+            display: none;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-top: 30px;
+            padding: 20px;
+            background: #e8f4fd;
+            color: var(--primary-color);
+            border-radius: 8px;
+            border: 1px solid #b3d7f4;
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <h1>Lecture 15: Mutations</h1>
+    <div class="subtitle">Comprehensive Concept Assessment</div>
+
+    <form id="quiz-form">
+        
+        <input type="hidden" name="_subject" value="Lecture 15 Mutation Quiz Submission">
+        <input type="hidden" id="hidden-score" name="Total Score" value="">
+        <input type="hidden" id="hidden-breakdown" name="Detailed Breakdown" value="">
+
+        <div class="student-info">
+            <label for="student-name">Full Student Name:</label>
+            <input type="text" id="student-name" name="Student Name" placeholder="Enter your name here" required>
+        </div>
+
+        <div class="section-title">Part A: Core Knowledge and Conceptual Application</div>
+        <div id="part-a-questions"></div>
+
+        <hr class="section-divider">
+
+        <div class="section-title">Part B: Advanced Integration and Critical Thinking</div>
+        <div id="part-b-questions"></div>
+
+        <button type="submit" id="submit-button" class="submit-btn">Grade Quiz</button>
+    </form>
+
+    <div id="score-display"></div>
+</div>
+
+<script>
+const quizData = [
+    // PART A: Core Knowledge (1-20)
+    {
+        id: 1,
+        q: "Which of the following statements best describes a mutation?",
+        options: ["A deliberate change in RNA sequence to adjust to environmental pressures.", "A permanent structural change in DNA that alters the genetic message.", "A temporary error during translation that modifies protein folding.", "A process exclusively occurring in gametes that leads to structural evolution."],
+        answer: 1
+    },
+    {
+        id: 2,
+        q: "What distinguishes a germ-line mutation from a somatic mutation?",
+        options: ["Somatic mutations are inherited by offspring, whereas germ-line mutations are localized to specific organs.", "Germ-line mutations can be passed on to future generations, whereas somatic mutations affect only the individual.", "Somatic mutations occur only in plant tissues, while germ-line mutations occur in animals.", "Germ-line mutations occur exclusively during adult stages of development."],
+        answer: 1
+    },
+    {
+        id: 3,
+        q: "If a mutation occurs within an individual's skin cells due to UV exposure, what are the implications for their offspring?",
+        options: ["All offspring will inherit the skin cell mutation.", "The mutation will only be passed to offspring of the same sex.", "The mutation will not be passed on to the offspring.", "The offspring will develop immunity to UV radiation."],
+        answer: 2
+    },
+    {
+        id: 4,
+        q: "A point mutation that replaces a purine base with another purine base is classified as a:",
+        options: ["Transversion", "Transition", "Frameshift", "Inversion"],
+        answer: 1
+    },
+    {
+        id: 5,
+        q: "Which type of mutation occurs when a purine base is replaced by a pyrimidine base?",
+        options: ["Transition", "Transversion", "Insertion", "Deletion"],
+        answer: 1
+    },
+    {
+        id: 6,
+        q: "A silent mutation is characterized by which of the following outcomes?",
+        options: ["An amino acid change that alters protein structure but leaves function intact.", "A premature stop codon that truncates the polypeptide chain.", "No alteration to the amino acid sequence despite a change in the DNA codon.", "A complete shift in the reading frame affecting all subsequent codons."],
+        answer: 2
+    },
+    {
+        id: 7,
+        q: "What type of mutation results in the substitution of one amino acid for a different amino acid in the final protein?",
+        options: ["Silent mutation", "Missense mutation", "Nonsense mutation", "Frameshift mutation"],
+        answer: 1
+    },
+    {
+        id: 8,
+        q: "A nonsense mutation leads to which molecular consequence?",
+        options: ["The substitution of a hydrophobic amino acid with a hydrophilic one.", "An insertion that shifts the reading frame by two nucleotides.", "The conversion of an amino acid-specifying codon into a premature stop codon.", "The duplication of an entire exon within the processed mRNA gene."],
+        answer: 2
+    },
+    {
+        id: 9,
+        q: "Why do frameshift mutations typically have more drastic consequences on protein structure than substitution mutations?",
+        options: ["They change the chemical nature of the sugar-phosphate backbone.", "They alter the entire reading frame of mRNA downstream from the mutation, changing multiple amino acids.", "They strictly limit the cell's ability to perform transcription.", "They only occur in critical structural regions like promoters."],
+        answer: 1
+    },
+    {
+        id: 10,
+        q: "Which chromosomal mutation involves the detachment of a chromosomal segment, its rotation by 180 degrees, and its reattachment to the same chromosome?",
+        options: ["Deletion", "Duplication", "Inversion", "Translocation"],
+        answer: 2
+    },
+    {
+        id: 11,
+        q: "A chromosomal translocation is defined as:",
+        options: ["The loss of a segment from a single chromosome.", "The movement of a segment from one chromosome to a nonhomologous chromosome.", "The repeating of a specific segment within a homologous pair.", "The movement of a chromosome toward the pole during anaphase."],
+        answer: 1
+    },
+    {
+        id: 12,
+        q: "What mechanism is primarily responsible for causing aneuploidy, such as Down's Syndrome?",
+        options: ["Unequal crossing over during prophase I", "Nondisjunction, where homologous chromosomes or sister chromatids fail to separate.", "Mutagenic exposure breaking the phosphodiester bonds.", "Reciprocal translocation between chromosomes 21 and 14."],
+        answer: 1
+    },
+    {
+        id: 13,
+        q: "An individual possessing an abnormal chromosome number that is not an exact multiple of the basic haploid set is demonstrating:",
+        options: ["Polyploidy", "Aneuploidy", "Euploidy", "Inversion polymorphism"],
+        answer: 1
+    },
+    {
+        id: 14,
+        q: "What is the specific genetic constitution of an individual with Turner Syndrome?",
+        options: ["47 chromosomes, XXY", "45 chromosomes, XO", "47 chromosomes, trisomy 21", "46 chromosomes, XY with a deletion"],
+        answer: 1
+    },
+    {
+        id: 15,
+        q: "How does polyploidy differ from aneuploidy?",
+        options: ["Polyploidy involves changes to individual chromosomes, while aneuploidy involves entire sets.", "Polyploidy refers to the presence of one or more complete extra sets of chromosomes.", "Aneuploidy is only viable in plants, while polyploidy is common in mammals.", "Polyploidy is always lethal in cells, whereas aneuploidy is consistently harmless."],
+        answer: 1
+    },
+    {
+        id: 16,
+        q: "Which condition is an example of an aneuploid condition affecting human autosomes?",
+        options: ["Klinefelter Syndrome", "Turner Syndrome", "Down's Syndrome", "Polyploid wheat"],
+        answer: 2
+    },
+    {
+        id: 17,
+        q: "Mutations that occur naturally due to internal cellular errors or standard chemical instabilities without external influence are termed:",
+        options: ["Induced mutations", "Spontaneous mutations", "Somatic adaptations", "Transgenic occurrences"],
+        answer: 1
+    },
+    {
+        id: 18,
+        q: "Which of the following is classified as a chemical mutagen according to the lecture material?",
+        options: ["UV Radiation", "X-Rays", "Colchicine", "Cosmic Rays"],
+        answer: 2
+    },
+    {
+        id: 19,
+        q: "What is a primary evolutionary significance of mutations?",
+        options: ["They ensure that genetic code remains identical across all generations.", "They act as the source of genetic variation, which is essential for natural selection.", "They prevent organisms from interacting with diverse ecosystems.", "They accelerate the degradation of non-functional traits."],
+        answer: 1
+    },
+    {
+        id: 20,
+        q: "The term 'polyploid' would be correctly applied to an organism that has:",
+        options: ["One missing chromosome (2n - 1)", "An extra single chromosome (2n + 1)", "Three or more entire sets of chromosomes (3n, 4n, etc.)", "A localized segment duplicated on a single arm."],
+        answer: 2
+    },
+
+    // PART B: Advanced Integration & Critical Thinking (21-30)
+    {
+        id: 21,
+        q: "A single nucleotide substitution occurs in an exon, changing a codon from UGG to UGA. What structural effect will this have on the resulting polypeptide chain?",
+        options: ["A missense modification altering the active site structure.", "Premature termination of translation, yielding a truncated, likely non-functional protein.", "No effect, because transcription machinery ignores point variations.", "A reading frame shift that completely scrambles downstream amino acids."],
+        answer: 1
+    },
+    {
+        id: 22,
+        q: "Consider an mRNA sequence where a single nucleotide insertion occurs simultaneously with a single nucleotide deletion two base pairs downstream. What is the localized structural outcome?",
+        options: ["The entire downstream frame remains completely altered.", "Only two amino acids within that immediate window are altered; the rest of the downstream reading frame is restored.", "The protein cannot be translated because ribosomes fall off at insertion points.", "A nonsense translation halt is triggered directly at the site of deletion."],
+        answer: 1
+    },
+    {
+        id: 23,
+        q: "Why are non-reciprocal or reciprocal translocations between non-homologous chromosomes potentially more detrimental to a lineage than a standard inversion?",
+        options: ["Inversions eliminate entire segments of DNA, whereas translocations preserve them.", "Translocations can disrupt gene linkage groups and generate unbalanced gametes during meiosis due to pairing challenges.", "Translocations only happen in somatic lines, meaning they have zero impact on evolutionary adaptation.", "Inversions strictly happen in non-coding junk DNA segments."],
+        answer: 1
+    },
+    {
+        id: 24,
+        q: "Analysis of a patient's karyotype reveals 47 total chromosomes with an extra sex chromosome (XXY configuration). Which meiotic error explains this condition?",
+        options: ["Nondisjunction of autosomes during embryogenesis.", "Nondisjunction of sex chromosomes during parental gametogenesis.", "A complete reciprocal translocation between chromosomes X and Y.", "Fission of chromosome 21 during Meiosis II."],
+        answer: 1
+    },
+    {
+        id: 25,
+        q: "Cultivated bread wheat is described as a hexaploid (6n) organism. Based on the lecture context regarding polyploidy in plants, what does this state indicate about its biology?",
+        options: ["It contains a single broken set of chromosomes and is highly unstable.", "It possesses six complete sets of chromosomes, which often contributes to larger structural traits or robustness.", "It is an aneuploid abnormal anomaly that cannot reproduce.", "It was generated exclusively by single purine-to-purine transitions."],
+        answer: 1
+    },
+    {
+        id: 26,
+        q: "An individual has a significant mutation in a gene within their hepatic (liver) cells. What is the most accurate prediction regarding its biological legacy?",
+        options: ["The mutation will appear in 50% of the individual's children.", "The mutation can spread to other individuals via contact.", "The mutation will affect the individual's liver physiology but cannot be passed to future generations.", "The mutation will spontaneously convert into a germ-line variation during reproduction."],
+        answer: 2
+    },
+    {
+        id: 27,
+        q: "Suppose a chemical agent modifies an adenine base so that it is read as a guanine during replication. This results in an A to G mutation. How should this be explicitly categorized?",
+        options: ["Induced, Transition point mutation", "Spontaneous, Transversion point mutation", "Induced, Chromosomal deletion", "Spontaneous, Frameshift abnormality"],
+        answer: 0
+    },
+    {
+        id: 28,
+        q: "An unexposed control group of cells exhibits a baseline mutation rate of 1 in a million cycles. When exposed to an unknown compound, the rate shifts to 1 in ten thousand. What deduction is justified by the text?",
+        options: ["The compound is entirely neutral and safe.", "The compound functions as an induced mutagen, increasing mutation frequency.", "The compound causes immediate somatic polyploidy.", "The cells underwent selective adaptation to ignore transitions."],
+        answer: 1
+    },
+    {
+        id: 29,
+        q: "A sequence changes from normal hemoglobin DNA to mutant sickle-cell hemoglobin DNA. This single nucleotide shift changes a hydrophilic amino acid to a hydrophobic one. What can be inferred about this specific molecular event?",
+        options: ["It is a severe frameshift mutation that deleted a whole codon set.", "It is a missense substitution mutation that alters the chemical characteristics of a specific protein region.", "It is a nonsense change that arrested translation early.", "It is a silent change that leaves protein structure unmodified."],
+        answer: 1
+    },
+    {
+        id: 30,
+        q: "If an organism experiences a nondisjunction event involving a single chromosome pair during Meiosis I, what is the expected chromosomal distribution in the resulting four gametes?",
+        options: ["All four gametes will have normal haploid counts (n).", "Two gametes will be (n + 1) and two gametes will be (n - 1).", "All four gametes will display complete polyploidy (3n).", "Two gametes will be normal (n), one will be (n + 1), and one will be (n - 1)."],
+        answer: 1
+    }
+];
+
+function renderQuiz() {
+    const partAContainer = document.getElementById('part-a-questions');
+    const partBContainer = document.getElementById('part-b-questions');
+
+    quizData.forEach((item) => {
+        const qBlock = document.createElement('div');
+        qBlock.className = 'question-block';
+        qBlock.id = `q-block-${item.id}`;
+
+        const qText = document.createElement('div');
+        qText.className = 'question-text';
+        qText.innerText = `${item.id}. ${item.q}`;
+        qBlock.appendChild(qText);
+
+        const optionsList = document.createElement('ul');
+        optionsList.className = 'options-list';
+
+        item.options.forEach((opt, optIdx) => {
+            const li = document.createElement('li');
+            li.className = 'option-item';
+
+            const label = document.createElement('label');
+            label.className = 'option-label';
+            label.id = `label-${item.id}-${optIdx}`;
+
+            const radio = document.createElement('input');
+            radio.type = 'radio';
+            radio.name = `question-${item.id}`;
+            radio.value = optIdx;
+            radio.required = true;
+
+            label.appendChild(radio);
+            label.appendChild(document.createTextNode(opt));
+            li.appendChild(label);
+            optionsList.appendChild(li);
+        });
+
+        qBlock.appendChild(optionsList);
+
+        const fb = document.createElement('div');
+        fb.id = `feedback-${item.id}`;
+        qBlock.appendChild(fb);
+
+        if (item.id <= 20) {
+            partAContainer.appendChild(qBlock);
+        } else {
+            partBContainer.appendChild(qBlock);
+        }
+    });
+}
+
+document.getElementById('quiz-form').addEventListener('submit', function(e) {
+    let score = 0;
+    let breakdownText = "";
+    
+    let isGraded = this.dataset.graded === "true";
+
+    if (isGraded) {
+        return;
+    }
+
+    e.preventDefault();
+
+    const studentName = document.getElementById('student-name').value.trim();
+    breakdownText += `Student Name: ${studentName}\n`;
+    breakdownText += `==================================================\n\n`;
+
+    quizData.forEach((item) => {
+        const selectedRadio = document.querySelector(`input[name="question-${item.id}"]:checked`);
+        let studentAnsIndex = selectedRadio ? parseInt(selectedRadio.value) : -1;
+        let isCorrect = studentAnsIndex === item.answer;
+
+        if (isCorrect) {
+            score++;
+        }
+
+        let studentAnsText = studentAnsIndex >= 0 ? item.options[studentAnsIndex] : 'No Answer Selected';
+        let correctAnsText = item.options[item.answer];
+        
+        breakdownText += `Q${item.id}: Student Choice -> ${studentAnsText} | Correct Answer -> ${correctAnsText} | Verdict -> ${isCorrect ? 'CORRECT' : 'INCORRECT'}\n`;
+
+        quizData.forEach((_, optIdx) => {
+            const currentLabel = document.getElementById(`label-${item.id}-${optIdx}`);
+            if (currentLabel) {
+                currentLabel.classList.add('corrected-label');
+                if (optIdx === item.answer) {
+                    currentLabel.classList.add('correct-choice');
+                } else if (optIdx === studentAnsIndex && !isCorrect) {
+                    currentLabel.classList.add('incorrect-choice');
+                }
+            }
+        });
+
+        const fbDiv = document.getElementById(`feedback-${item.id}`);
+        if (isCorrect) {
+            fbDiv.className = "feedback-text correct";
+            fbDiv.innerText = "✓ Correct Answer";
+        } else {
+            fbDiv.className = "feedback-text incorrect";
+            fbDiv.innerText = `✗ Incorrect. Correct: ${correctAnsText}`;
+        }
+    });
+
+    const scoreDisplay = document.getElementById('score-display');
+    scoreDisplay.style.display = 'block';
+    scoreDisplay.innerText = `${studentName}, your evaluation score is: ${score} / ${quizData.length}`;
+
+    document.getElementById('hidden-score').value = `${score} / ${quizData.length}`;
+    document.getElementById('hidden-breakdown').value = breakdownText;
+
+    const formEl = document.getElementById('quiz-form');
+    formEl.action = "https://formspree.io/f/xgorlkjl";
+    formEl.method = "POST";
+
+    const btn = document.getElementById('submit-button');
+    btn.innerText = "Transmit Records via Formspree";
+    this.dataset.graded = "true";
+});
+
+renderQuiz();
+</script>
+
+</body>
+</html>
